@@ -4,7 +4,7 @@ A desktop agent builder using Electron, React, TypeScript, Tailwind CSS and the 
 
 ## Run
 
-Install Node.js 24 or newer and the Airo CLI for login and kubeconfig credential refresh. Run `airo login` in Terminal before first use.
+Install Node.js 24 or newer and the `nu` CLI for login and kubeconfig credential refresh. Run `nu login` in Terminal before first use.
 
 ```sh
 npm ci
@@ -23,7 +23,7 @@ The app finds `airo` on PATH and checks the standard Homebrew directories on mac
 
 ## Working in Airo
 
-Airo opens the current CLI account, tenant and project from kubeconfig on launch. If no account is selected, choose one on the landing page. Use the profile menu at the bottom of the sidebar to change tenants or choose **Switch account…** to return to the landing page. This leaves CLI sign-ins intact. To add an account, use `airo login` in Terminal before launching the app.
+Airo opens the current CLI account, tenant and project from kubeconfig on launch. If no account is selected, choose one on the landing page. Use the profile menu at the bottom of the sidebar to change tenants or choose **Switch account…** to return to the landing page. This leaves CLI sign-ins intact. To add an account, use `nu login` in Terminal before launching the app.
 
 Desktop restores the last tenant and project for the chosen account. Each tenant remembers its project through the namespace in kubeconfig. Switching account, tenant or project clears the active agent and conversation.
 
@@ -81,7 +81,7 @@ Click the welcome bot or the bot in Agent settings to cycle through Calm, Happy,
 
 ## Desktop updates
 
-Install a GitHub release once to enable updates. On macOS, move Airo to Applications before launching it. Local builds and pull request artifacts have no update feed. Airo CLI updates remain separate.
+Install a GitHub release once to enable updates. On macOS, move Airo to Applications before launching it. Local builds and pull request artifacts have no update feed. `nu` CLI updates remain separate.
 
 Choose **Check for Updates…** in the application menu or **Software updates** on the account picker to select Stable or Development. Manual macOS Dev builds default to Development. Other builds default to Stable. Development includes published stable releases and newer builds from main. Switching to Stable waits for a version newer than the installed build. Airo checks after ten seconds and every four hours unless automatic checks are disabled.
 

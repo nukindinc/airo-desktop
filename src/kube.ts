@@ -191,7 +191,7 @@ export class Cluster {
     } catch {
       // Exec plugins may include credential material in stderr.
       throw Error(
-        "Kubernetes authentication failed. Check kubeconfig and run airo login if needed.",
+        "Kubernetes authentication failed. Check kubeconfig and run nu login if needed.",
       );
     }
     return ctx;

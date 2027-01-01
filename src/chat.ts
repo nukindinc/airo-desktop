@@ -71,7 +71,7 @@ export async function connectChat(
       void context.getDispatcher()?.close();
       const auth = new Headers(context.getHeaders()).get("authorization");
       if (!auth?.startsWith("Bearer "))
-        throw Error("Chat requires a Kubernetes bearer token. Run airo login.");
+        throw Error("Chat requires a Kubernetes bearer token. Run nu login.");
       headers.set("Authorization", auth);
       headers.set("A2A-Version", "1.0");
       return fetch(input, { ...init, headers, redirect: "error" });

@@ -165,7 +165,7 @@ function Accounts({ enter }: { enter: (w: Workspace) => void }) {
           </div>
         ) : accounts ? (
           <p>
-            Run <code>airo login</code> in Terminal to connect your first
+            Run <code>nu login</code> in Terminal to connect your first
             account.
           </p>
         ) : (
@@ -709,7 +709,7 @@ function WorkspaceView({
       const options = await request({ op: "connections", scope });
       if (!options.length)
         throw Error(
-          "No connections available. Create a connection with airo connection create first.",
+          "No connections available. Create a connection with nu connection create first.",
         );
       setConnections(options);
       setForm("trigger");

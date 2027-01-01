@@ -46,7 +46,7 @@ async function smoke() {
           user: {
             exec: {
               apiVersion: "client.authentication.k8s.io/v1",
-              command: "airo",
+              command: "nu",
               args: ["credential"],
               interactiveMode: "Never",
             },
@@ -56,7 +56,7 @@ async function smoke() {
     }),
   );
   writeFileSync(
-    join(home, "airo"),
+    join(home, "nu"),
     '#!/bin/sh\ntouch "$HOME/started"\nexit 1\n',
     { mode: 0o755 },
   );
