@@ -390,7 +390,7 @@ function McpDetails({
               title="Open in the tenant settings window"
               aria-description="Opens in the tenant settings window"
               onClick={() =>
-                window.airo.settings({
+                window.nu.settings({
                   scope: { account: scope.account, tenant: scope.tenant },
                   connection: item.connection,
                 })
@@ -561,7 +561,7 @@ export function McpPage({
   }, []);
   async function save(change: Edit<ManagedMcp>, form: FormData) {
     if (change.kind === "delete") {
-      await window.airo.request({
+      await window.nu.request({
         op: "deleteMcp",
         scope,
         server: change.item,
@@ -577,7 +577,7 @@ export function McpPage({
         resources: names(form, "resources"),
       };
       if (change.kind === "create") {
-        await window.airo.request({
+        await window.nu.request({
           op: "createMcp",
           scope,
           name: String(form.get("name")).trim(),
@@ -585,7 +585,7 @@ export function McpPage({
         });
         search("");
       } else
-        await window.airo.request({
+        await window.nu.request({
           op: "updateMcp",
           scope,
           server: change.item,

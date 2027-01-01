@@ -105,7 +105,7 @@ export function createUpdater(
         const version = newest(releases, state.channel);
         if (!version || !gt(version, current)) set("current");
         else if (manual) {
-          const name = `Airo-${version}-universal.dmg`;
+          const name = `Nu-${version}-universal.dmg`;
           const release = releases.find((r) => r.tag_name === "v" + version);
           const digest = release?.assets?.find((a) => a.name === name)?.digest;
           if (!digest || !/^sha256:[a-f0-9]{64}$/.test(digest))

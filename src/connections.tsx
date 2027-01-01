@@ -111,7 +111,7 @@ export function Connections(props: SettingsPage) {
           ? {
               label: connection.status === "Ready" ? "Reinstall" : "Install",
               openInBrowser: () =>
-                window.airo.request({
+                window.nu.request({
                   op: "installConnection",
                   scope,
                   connection,
@@ -131,7 +131,7 @@ export function Connections(props: SettingsPage) {
         const tokenSecret = String(form.get("tokenSecret") ?? "").trim();
         const teamID = String(form.get("teamID") ?? "").trim();
         if (change.kind === "create")
-          return window.airo.request({
+          return window.nu.request({
             op: "createConnection",
             scope,
             name: String(form.get("name")).trim(),
@@ -140,7 +140,7 @@ export function Connections(props: SettingsPage) {
             teamID,
           });
         if (change.kind === "edit")
-          return window.airo.request({
+          return window.nu.request({
             op: "updateConnection",
             scope,
             connection: change.item,
@@ -148,7 +148,7 @@ export function Connections(props: SettingsPage) {
             teamID,
           });
         if (change.kind === "delete")
-          return window.airo.request({
+          return window.nu.request({
             op: "deleteConnection",
             scope,
             connection: change.item,

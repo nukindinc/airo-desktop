@@ -1,4 +1,4 @@
-# Airo Desktop
+# Nu Desktop
 
 A desktop agent builder using Electron, React, TypeScript, Tailwind CSS and the shadcn/ui Button. Electron main talks directly to Kubernetes and the A2A 1.0 gateway. A sandboxed renderer calls a small preload API. See [DESIGN.md](DESIGN.md) for the architecture.
 
@@ -11,19 +11,19 @@ npm ci
 npm start
 ```
 
-On macOS, `npm start` and local packages built without `AIRO_RELEASE_REPO` show a **DEV** badge on the Airo Dock icon.
+On macOS, `npm start` and local packages built without `NU_RELEASE_REPO` show a **DEV** badge on the Nu Dock icon.
 
 - To try the tenant settings window with disposable data, run `npm run build && node scripts/preview-tenant.cjs`. Quit the preview to discard changes. The test server accepts specific sample values. For example, add a Slack connection named `support` with workspace ID `T123`. Use only dummy credentials.
 - `npm run build` type-checks TypeScript and builds the local renderer.
 - `npm run package` produces an unpacked desktop app for the current host under `release/`. The macOS build is for local use, without Developer ID signing or notarization.
-- `npm test` launches Electron with a temporary kubeconfig and local Kubernetes and A2A fixtures on macOS and Linux. It exercises switching, project and agent creation, Markdown instruction edits, skills, MCPs, chat continuation and session history. Test windows stay hidden by default. Run `AIRO_TEST_VISIBLE=1 npm test` to watch the UI tests.
-- After building, `node scripts/check-live.cjs` checks the current project's agent list via the current kubeconfig. Optionally set `AIRO_CHECK_AGENT` to an inline agent with an instruction to inspect its settings and open its most recent session. Pass a packaged executable path as the first argument to test that build.
+- `npm test` launches Electron with a temporary kubeconfig and local Kubernetes and A2A fixtures on macOS and Linux. It exercises switching, project and agent creation, Markdown instruction edits, skills, MCPs, chat continuation and session history. Test windows stay hidden by default. Run `NU_TEST_VISIBLE=1 npm test` to watch the UI tests.
+- After building, `node scripts/check-live.cjs` checks the current project's agent list via the current kubeconfig. Optionally set `NU_CHECK_AGENT` to an inline agent with an instruction to inspect its settings and open its most recent session. Pass a packaged executable path as the first argument to test that build.
 
-The app finds `airo` on PATH and checks the standard Homebrew directories on macOS. Launch from a terminal to inherit a custom KUBECONFIG.
+The app finds `nu` on PATH and checks the standard Homebrew directories on macOS. Launch from a terminal to inherit a custom KUBECONFIG.
 
-## Working in Airo
+## Working in Nu
 
-Airo opens the current CLI account, tenant and project from kubeconfig on launch. If no account is selected, choose one on the landing page. Use the profile menu at the bottom of the sidebar to change tenants or choose **Switch account…** to return to the landing page. This leaves CLI sign-ins intact. To add an account, use `nu login` in Terminal before launching the app.
+Nu opens the current CLI account, tenant and project from kubeconfig on launch. If no account is selected, choose one on the landing page. Use the profile menu at the bottom of the sidebar to change tenants or choose **Switch account…** to return to the landing page. This leaves CLI sign-ins intact. To add an account, use `nu login` in Terminal before launching the app.
 
 Desktop restores the last tenant and project for the chosen account. Each tenant remembers its project through the namespace in kubeconfig. Switching account, tenant or project clears the active agent and conversation.
 
@@ -33,7 +33,7 @@ The avatar shows your account initials. Use the project menu above the agent lis
 
 Open **Account and tenant** at the bottom of the sidebar and choose **Tenant settings…** → **Model providers**. Settings open in a separate window. Check the tenant and account in its sidebar before making changes. You can keep it open while working across projects. Switching tenants or accounts closes it and discards unfinished forms. Providers are shared across its projects, even when no project is selected.
 
-Choose **Add**, enter a name and select a type. OpenAI-compatible providers require an HTTPS base URL including the version path. Airo prefixes the name with the tenant. Select a row to view its details. Choose **Edit** to change the provider type or endpoint and **Save** to apply the change across the tenant. Use **⋯** for **Set API key**, **Rotate key** or **Delete**. Readiness and the discovered model count update automatically. **Rotate key** replaces the shared key. Deleting a provider can interrupt agents across the tenant.
+Choose **Add**, enter a name and select a type. OpenAI-compatible providers require an HTTPS base URL including the version path. Nu prefixes the name with the tenant. Select a row to view its details. Choose **Edit** to change the provider type or endpoint and **Save** to apply the change across the tenant. Use **⋯** for **Set API key**, **Rotate key** or **Delete**. Readiness and the discovered model count update automatically. **Rotate key** replaces the shared key. Deleting a provider can interrupt agents across the tenant.
 
 Desktop submits keys directly to the cluster through the CredentialSubmission API.
 
@@ -47,11 +47,11 @@ In settings, choose **Add** under **Knowledge** for skills, **Access** for MCPs 
 
 For triggers, enter a unique name, select a connection, choose an event preset or write a custom CEL filter, and choose where replies go. Expand a trigger in settings or the read-only details panel to see its event filter, allowed senders and reply mode. Triggers refresh with the agent list.
 
-In [Instruction](docs/instruction-preview.png), type `##` followed by a space for a heading or `-` followed by a space for a bullet. Tiptap formats the text in place. Use **Full page** beside **Instruction** to hide the navigation and press Escape to bring it back. Save with ⌘S on Mac or Ctrl+S elsewhere before changing skills or MCP connections. Airo saves the Markdown source. **Cancel** discards unsaved runtime and instruction edits and returns to chat.
+In [Instruction](docs/instruction-preview.png), type `##` followed by a space for a heading or `-` followed by a space for a bullet. Tiptap formats the text in place. Use **Full page** beside **Instruction** to hide the navigation and press Escape to bring it back. Save with ⌘S on Mac or Ctrl+S elsewhere before changing skills or MCP connections. Nu saves the Markdown source. **Cancel** discards unsaved runtime and instruction edits and returns to chat.
 
 Changes to skills, MCPs and triggers save immediately. The dialog shows progress while adding an item. When removing an item, its row shows **Removing…** until the list refreshes.
 
-Press Enter to send, Shift+Enter for a line break. Selecting an agent starts a fresh chat. Click the history icon to open the [Sessions list](docs/sessions.png) between the agents and chat. Select a conversation to resume it or click the compose icon beside **Sessions** to start a new one. Click the history icon again to close the list and keep your chat open. Airo remembers the Sessions and agent details panels across agents and restarts on this device. On narrow windows, Sessions temporarily hides agent details. Replies stream into the transcript. Expand **Thinking summary** when the provider supplies one. Use the eye button for a live Markdown preview.
+Press Enter to send, Shift+Enter for a line break. Selecting an agent starts a fresh chat. Click the history icon to open the [Sessions list](docs/sessions.png) between the agents and chat. Select a conversation to resume it or click the compose icon beside **Sessions** to start a new one. Click the history icon again to close the list and keep your chat open. Nu remembers the Sessions and agent details panels across agents and restarts on this device. On narrow windows, Sessions temporarily hides agent details. Replies stream into the transcript. Expand **Thinking summary** when the provider supplies one. Use the eye button for a live Markdown preview.
 
 In the Sessions list, **Stop turn** asks the agent to cancel the latest unfinished turn and keeps the conversation.
 
@@ -61,7 +61,7 @@ In the Sessions list, **Stop turn** asks the agent to cancel the latest unfinish
 
 1. Save any instruction edits. In **Agent settings**, open the **⋯** menu at the top and choose **Export** to save a Kubernetes Agent manifest as `.agent.yaml`.
 2. Select the destination project and choose **File → Import…**. Choose the file, review the configuration and change the name if needed.
-3. Choose **Import**. Airo creates a new Agent through the Kubernetes API. An existing agent with the same name is never replaced.
+3. Choose **Import**. Nu creates a new Agent through the Kubernetes API. An existing agent with the same name is never replaced.
 
 The prototype accepts one `api.kagent.dev/v1alpha3` Agent in YAML (`.yaml` or `.yml`) or JSON. It keeps the name and full spec, including instructions, skills and tool references. It drops the source namespace, labels, annotations, ownership and status. Review the file for sensitive values before sharing it. Only import trusted files, since tools can access data in the destination project.
 
@@ -73,7 +73,7 @@ Select an agent from the sidebar to open chat and settings. Press ⌘K on Mac or
 
 The avatars in `public/agents` and the app icon in `brand` were generated from the ADLC repository's `brand/agent/agent.js`. All artwork is bundled locally.
 
-![Airo workspace with sample agents](docs/workspace.png)
+![Nu workspace with sample agents](docs/workspace.png)
 
 [Account picker](docs/accounts.png) · [Agent selection](docs/select-agent.png) · [Compact dark mode preview](docs/compact-dark.png)
 
@@ -81,17 +81,17 @@ Click the welcome bot or the bot in Agent settings to cycle through Calm, Happy,
 
 ## Desktop updates
 
-Install a GitHub release once to enable updates. On macOS, move Airo to Applications before launching it. Local builds and pull request artifacts have no update feed. `nu` CLI updates remain separate.
+Install a GitHub release once to enable updates. On macOS, move Nu to Applications before launching it. Local builds and pull request artifacts have no update feed. `nu` CLI updates remain separate.
 
-Choose **Check for Updates…** in the application menu or **Software updates** on the account picker to select Stable or Development. Manual macOS Dev builds default to Development. Other builds default to Stable. Development includes published stable releases and newer builds from main. Switching to Stable waits for a version newer than the installed build. Airo checks after ten seconds and every four hours unless automatic checks are disabled.
+Choose **Check for Updates…** in the application menu or **Software updates** on the account picker to select Stable or Development. Manual macOS Dev builds default to Development. Other builds default to Stable. Development includes published stable releases and newer builds from main. Switching to Stable waits for a version newer than the installed build. Nu checks after ten seconds and every four hours unless automatic checks are disabled.
 
-**Later** leaves a download icon beside your account at the bottom of the sidebar. Open the account menu and choose **Update Airo…** to return to the update dialog. Development prompts are limited to one per 24 hours. For automatic installers, **Update now** downloads the update and **Restart now** installs it. Finish ongoing work and save edits first.
+**Later** leaves a download icon beside your account at the bottom of the sidebar. Open the account menu and choose **Update Nu…** to return to the update dialog. Development prompts are limited to one per 24 hours. For automatic installers, **Update now** downloads the update and **Restart now** installs it. Finish ongoing work and save edits first.
 
-### Testing Airo on a Mac
+### Testing Nu on a Mac
 
-Download the universal DMG from [GitHub prereleases](https://github.com/airohq/airo-desktop/releases). Drag Airo into Applications. These development builds use an ad-hoc signature for Apple Silicon compatibility and have no Developer ID or notarization. If macOS cannot verify the developer, follow [Apple’s guidance](https://support.apple.com/en-us/102445) for a trusted app.
+Download the universal DMG from [GitHub prereleases](https://github.com/nukindinc/nu-desktop/releases). Drag Nu into Applications. These development builds use an ad-hoc signature for Apple Silicon compatibility and have no Developer ID or notarization. If macOS cannot verify the developer, follow [Apple’s guidance](https://support.apple.com/en-us/102445) for a trusted app.
 
-When a newer build is offered, **Update now** downloads its DMG into a new Airo folder under Downloads, verifies the GitHub asset checksum and opens the disk image. Save your work, quit Airo and drag the new app into Applications to replace the previous copy. Reopen Airo. This manual step also applies when moving to the first Developer ID signed build.
+When a newer build is offered, **Update now** downloads its DMG into a new Nu folder under Downloads, verifies the GitHub asset checksum and opens the disk image. Save your work, quit Nu and drag the new app into Applications to replace the previous copy. Reopen Nu. This manual step also applies when moving to the first Developer ID signed build.
 
 ### Publishing from GitHub Actions
 

@@ -1,7 +1,7 @@
 import { contextBridge, ipcRenderer } from "electron";
 import type { API } from "./api";
 let watchId = 0;
-contextBridge.exposeInMainWorld("airo", {
+contextBridge.exposeInMainWorld("nu", {
   onImport: (listener) => {
     const handle = (
       _event: Electron.IpcRendererEvent,

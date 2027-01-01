@@ -4,7 +4,7 @@ const path = require("node:path");
 const os = require("node:os");
 const assert = require("node:assert/strict");
 async function check() {
-  const profile = fs.mkdtempSync(path.join(os.tmpdir(), "airo-live-"));
+  const profile = fs.mkdtempSync(path.join(os.tmpdir(), "nu-live-"));
   let app;
   try {
     const executablePath = process.argv[2];
@@ -14,7 +14,7 @@ async function check() {
     });
     const p = await app.firstWindow();
     p.setDefaultTimeout(25000);
-    const name = process.env.AIRO_CHECK_AGENT;
+    const name = process.env.NU_CHECK_AGENT;
     await p.getByRole("heading", { name: "Select an agent" }).waitFor();
     await p.locator(".row").first().waitFor();
     console.log("Visible agents:", await p.locator(".row").count());

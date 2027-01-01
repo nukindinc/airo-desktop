@@ -119,7 +119,7 @@ test("disabled polling, failed checks and manual retry", async (t) => {
 });
 
 test("manual Mac updates pin the universal DMG, report progress and never restart", async (t) => {
-  const name = `Airo-${build}-universal.dmg`;
+  const name = `Nu-${build}-universal.dmg`;
   const digest = "sha256:" + "a".repeat(64);
   const asset = { name, digest };
   const download = t.mock.fn(async (url, checksum, progress) => {
@@ -166,7 +166,7 @@ test("Mac rejects a missing or invalid release digest before downloading", async
     async () => [
       {
         ...releases[2],
-        assets: [{ name: `Airo-${build}-universal.dmg`, digest: "invalid" }],
+        assets: [{ name: `Nu-${build}-universal.dmg`, digest: "invalid" }],
       },
     ],
   );

@@ -10,7 +10,7 @@ const { history, turn, connectChat } = require("../dist/chat");
 const { resolveSkill } = require("../dist/skill");
 
 test("switches only the requested kubeconfig fields, detects concurrent edits and rejects stale scopes", (t) => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "airo-kube-"));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "nu-kube-"));
   const previous = process.env.KUBECONFIG;
   t.after(() => {
     if (previous === undefined) delete process.env.KUBECONFIG;

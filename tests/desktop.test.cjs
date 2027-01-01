@@ -8,7 +8,7 @@ test(
   "Electron workspace and chat",
   { skip: process.platform === "win32" },
   async (t) => {
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "airo-fixture-"));
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "nu-fixture-"));
     const file = path.join(dir, "state.json");
     const kubeconfig = path.join(dir, "config");
     fs.writeFileSync(
@@ -33,8 +33,9 @@ test(
           ...Object.fromEntries(
             Array.from({ length: 10 }, (_, i) => ["helper-" + i, {}]),
           ),
-          "adlc-github-airohq-connection-operator-security-auditor-42e34d": {},
-          "adlc-github-airohq-airo-cli-dependency-updater-42e34d": {},
+          "adlc-github-nukindinc-connection-operator-security-auditor-42e34d":
+            {},
+          "adlc-github-nukindinc-nu-cli-dependency-updater-42e34d": {},
         },
         triggers: [
           {
@@ -59,13 +60,13 @@ test(
       }),
     );
     const fixture = await require("./fixture.cjs").start(file, kubeconfig, t);
-    const background = process.env.AIRO_TEST_VISIBLE !== "1";
+    const background = process.env.NU_TEST_VISIBLE !== "1";
     const launch = () =>
       electron.launch({
         args: ["--user-data-dir=" + path.join(dir, "profile"), "."],
         env: {
           ...process.env,
-          AIRO_TEST_BACKGROUND: background ? "1" : "0",
+          NU_TEST_BACKGROUND: background ? "1" : "0",
           PATH: dir + path.delimiter + process.env.PATH,
           KUBECONFIG: kubeconfig,
         },
@@ -182,9 +183,9 @@ test(
         .click();
     };
     const previewSettings = async (view) => {
-      if (process.env.AIRO_PREVIEW)
+      if (process.env.NU_PREVIEW)
         await settings.screenshot({
-          path: "/tmp/airo-tenant-" + view + ".png",
+          path: "/tmp/nu-tenant-" + view + ".png",
           scale: "css",
         });
     };
@@ -392,15 +393,15 @@ test(
     await mcpPage
       .getByText("Add a comment to an issue or pull request in a repository.")
       .waitFor();
-    if (process.env.AIRO_PREVIEW) {
+    if (process.env.NU_PREVIEW) {
       await p.emulateMedia({ colorScheme: "dark" });
       await mcpPage.screenshot({
-        path: "/tmp/airo-mcp-tools.png",
+        path: "/tmp/nu-mcp-tools.png",
         scale: "css",
       });
       await allTools.check();
       await mcpPage.screenshot({
-        path: "/tmp/airo-mcp-all.png",
+        path: "/tmp/nu-mcp-all.png",
         scale: "css",
       });
       await selectedTools.check();
@@ -432,8 +433,8 @@ test(
     );
     await mcpPage.getByText("Agents", { exact: true }).waitFor();
     assert.equal(await p.locator("dialog[open]").count(), 0);
-    if (process.env.AIRO_PREVIEW)
-      await p.screenshot({ path: "/tmp/airo-mcp-page.png", scale: "css" });
+    if (process.env.NU_PREVIEW)
+      await p.screenshot({ path: "/tmp/nu-mcp-page.png", scale: "css" });
     const searchMcp = mcpPage.getByRole("searchbox");
     await searchMcp.fill("issues");
     assert.equal(await mcpPage.getByRole("row").count(), 2);
@@ -454,8 +455,8 @@ test(
     await click("Actions for issues");
     await p.getByRole("menuitem", { name: "Delete" }).waitFor();
     assert.equal(await p.getByRole("menuitem", { name: "Edit" }).count(), 0);
-    if (process.env.AIRO_PREVIEW)
-      await p.screenshot({ path: "/tmp/airo-mcp-detail.png", scale: "css" });
+    if (process.env.NU_PREVIEW)
+      await p.screenshot({ path: "/tmp/nu-mcp-detail.png", scale: "css" });
     await p.keyboard.press("Escape");
     await p.getByRole("menu").waitFor({ state: "detached" });
     await breadcrumb.getByRole("button", { name: "MCP" }).click();
@@ -535,12 +536,12 @@ test(
     await p.reload();
     await p.locator(".accounts").waitFor();
     assert.equal(await p.locator(".row").count(), 0);
-    if (process.env.AIRO_PREVIEW)
-      await p.screenshot({ path: "/tmp/airo-accounts.png", scale: "css" });
+    if (process.env.NU_PREVIEW)
+      await p.screenshot({ path: "/tmp/nu-accounts.png", scale: "css" });
     await click("alex.morgan+demo@example.com");
     await checkSelection();
-    if (process.env.AIRO_PREVIEW)
-      await p.screenshot({ path: "/tmp/airo-select.png", scale: "css" });
+    if (process.env.NU_PREVIEW)
+      await p.screenshot({ path: "/tmp/nu-select.png", scale: "css" });
     await chooseAssistant();
     const bot = p.locator(".welcome");
     await bot.waitFor();
@@ -608,9 +609,9 @@ test(
         await app.evaluate(({ BrowserWindow }) =>
           BrowserWindow.getAllWindows()[0].setSize(990, 620),
         );
-      if (process.env.AIRO_PREVIEW)
+      if (process.env.NU_PREVIEW)
         await p.screenshot({
-          path: "/tmp/airo-" + scheme + ".png",
+          path: "/tmp/nu-" + scheme + ".png",
           scale: "css",
           animations: "disabled",
         });
@@ -621,10 +622,10 @@ test(
           .evaluate((img) => img.naturalWidth > 0),
       );
     }
-    if (process.env.AIRO_PREVIEW) {
+    if (process.env.NU_PREVIEW) {
       await click("Agent settings");
       await p.getByLabel("Instruction").waitFor();
-      await p.screenshot({ path: "/tmp/airo-editor.png", scale: "css" });
+      await p.screenshot({ path: "/tmp/nu-editor.png", scale: "css" });
       await click("Back to chat");
     }
     const layout = () =>
@@ -692,7 +693,7 @@ test(
     );
     await click("Search agents");
     const resourceName =
-      "adlc-github-airohq-airo-cli-dependency-updater-42e34d";
+      "adlc-github-nukindinc-nu-cli-dependency-updater-42e34d";
     await p.getByPlaceholder("Search agents").fill(resourceName);
     await checkFades("0px", "0px");
     assert.equal(await p.locator(".row-label").innerText(), resourceName);
@@ -733,12 +734,12 @@ test(
     await p.getByPlaceholder("Message assistant").fill("draft");
     await click("MCP");
     await mcpPage.getByText("github", { exact: true }).waitFor();
-    if (process.env.AIRO_PREVIEW)
-      await p.screenshot({ path: "/tmp/airo-mcp-small.png", scale: "css" });
+    if (process.env.NU_PREVIEW)
+      await p.screenshot({ path: "/tmp/nu-mcp-small.png", scale: "css" });
     await click("github");
-    if (process.env.AIRO_PREVIEW)
+    if (process.env.NU_PREVIEW)
       await p.screenshot({
-        path: "/tmp/airo-mcp-detail-small.png",
+        path: "/tmp/nu-mcp-detail-small.png",
         scale: "css",
       });
     await mcpPage
@@ -838,9 +839,9 @@ test(
     await idle();
     assert.deepEqual(await layout(), initial);
     await click("Account and tenant");
-    if (process.env.AIRO_PREVIEW)
+    if (process.env.NU_PREVIEW)
       await p.screenshot({
-        path: "/tmp/airo-menu.png",
+        path: "/tmp/nu-menu.png",
         scale: "css",
         animations: "disabled",
       });
@@ -890,9 +891,9 @@ test(
       assert.equal(await button("Switch project").innerText(), remembered);
     }
     await click("Switch project");
-    if (process.env.AIRO_PREVIEW)
+    if (process.env.NU_PREVIEW)
       await p.screenshot({
-        path: "/tmp/airo-project.png",
+        path: "/tmp/nu-project.png",
         scale: "css",
         animations: "disabled",
       });
@@ -909,17 +910,17 @@ test(
       .getByText("beta-example", { exact: true })
       .waitFor();
     await p.locator("dialog input").first().fill("demo");
-    if (process.env.AIRO_PREVIEW)
+    if (process.env.NU_PREVIEW)
       await modal.screenshot({
-        path: "/tmp/airo-agent-create.png",
+        path: "/tmp/nu-agent-create.png",
         scale: "css",
       });
     await p.locator("dialog textarea").fill("Be helpful");
     assert.ok(await modal.getByRole("radio", { name: /Codex/ }).isChecked());
     await modal.getByRole("radio", { name: /Claude Code/ }).check();
     await modal.getByLabel("Provider").selectOption("Anthropic");
-    if (process.env.AIRO_PREVIEW)
-      await modal.screenshot({ path: "/tmp/airo-harness.png", scale: "css" });
+    if (process.env.NU_PREVIEW)
+      await modal.screenshot({ path: "/tmp/nu-harness.png", scale: "css" });
     await click("Create");
     await idle();
     await click("Agent settings");
@@ -1012,9 +1013,9 @@ test(
     assert.equal(await prompt.locator("strong").innerText(), "Important");
     assert.equal(await prompt.locator("li").count(), 3);
     assert.equal(await prompt.locator("td").count(), 2);
-    if (process.env.AIRO_PREVIEW) {
+    if (process.env.NU_PREVIEW) {
       await p.emulateMedia({ colorScheme: "light" });
-      await p.screenshot({ path: "/tmp/airo-md.png", scale: "css" });
+      await p.screenshot({ path: "/tmp/nu-md.png", scale: "css" });
     }
     await toolbar.getByRole("button", { name: "Cancel" }).waitFor();
     await instructionHeading
@@ -1084,7 +1085,7 @@ test(
     const selectedPolicy = modal.getByRole("radio", { name: "Allow selected" });
     const allPolicy = modal.getByRole("radio", { name: "Allow all" });
     await allPolicy.waitFor();
-    if (process.env.AIRO_MCP_PREVIEW) {
+    if (process.env.NU_MCP_PREVIEW) {
       const path = "/apis/mcp.airohq.dev/v1alpha1/namespaces/beta-example/mcps";
       fixture.update(path, (state) => {
         state.betaTools = [
@@ -1145,8 +1146,8 @@ test(
     await modal.getByRole("checkbox", { name: "build", exact: true }).check();
     await submitAdd.click();
     await modal.getByText("Adding MCP").waitFor();
-    if (process.env.AIRO_PREVIEW)
-      await p.screenshot({ path: "/tmp/airo-saving.png", scale: "css" });
+    if (process.env.NU_PREVIEW)
+      await p.screenshot({ path: "/tmp/nu-saving.png", scale: "css" });
     await idle();
     assert.equal(await status.innerText(), "Saved");
     await click("Add");
@@ -1335,8 +1336,8 @@ test(
     await idle();
     assert.equal(await p.locator("article").count(), 4);
     assert.equal(await p.locator("article strong").count(), 4);
-    if (process.env.AIRO_PREVIEW)
-      await p.screenshot({ path: "/tmp/airo-sessions.png", scale: "css" });
+    if (process.env.NU_PREVIEW)
+      await p.screenshot({ path: "/tmp/nu-sessions.png", scale: "css" });
     const stopTurn = sessionList.getByRole("button", {
       name: /^Stop turn for/,
     });
@@ -1492,7 +1493,7 @@ test(
     assert.equal(
       await p
         .locator("aside")
-        .getByRole("button", { name: /Software updates|Update Airo/ })
+        .getByRole("button", { name: /Software updates|Update Nu/ })
         .count(),
       0,
     );
@@ -1507,7 +1508,7 @@ test(
     await indicator().waitFor();
     assert.equal(await p.locator("dialog[open]").count(), 0);
     await click("Account and tenant");
-    await click("Update Airo…");
+    await click("Update Nu…");
     await p.locator("#profile-nav").waitFor({ state: "hidden" });
     await button("Update now").waitFor();
     await p.keyboard.press("Escape");
@@ -1515,6 +1516,6 @@ test(
     await sendUpdate("current");
     await indicator().waitFor({ state: "detached" });
     await click("Account and tenant");
-    assert.equal(await button("Update Airo…").count(), 0);
+    assert.equal(await button("Update Nu…").count(), 0);
   },
 );

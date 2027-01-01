@@ -5,7 +5,7 @@ const path = require("node:path");
 const fixture = require("../tests/fixture.cjs");
 
 async function preview() {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "airo-preview-"));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "nu-preview-"));
   const file = path.join(dir, "state.json");
   const config = path.join(dir, "config");
   const account = "alex@example.com";
@@ -80,12 +80,12 @@ async function preview() {
       await main.getByRole("button", { name: "Tenant settings…" }).click();
       const settings = await opened;
       await settings.getByText("acme-demo", { exact: true }).waitFor();
-      if (process.env.AIRO_PREVIEW)
+      if (process.env.NU_PREVIEW)
         await settings.screenshot({
-          path: "/tmp/airo-tenant.png",
+          path: "/tmp/nu-tenant.png",
           scale: "css",
         });
-      console.log("Tenant preview ready. Quit Airo to end the preview.");
+      console.log("Tenant preview ready. Quit Nu to end the preview.");
       await app.waitForEvent("close", { timeout: 0 });
     } catch (error) {
       await app.close();

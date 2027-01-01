@@ -114,7 +114,7 @@ export function ProfileMenu(
     />
   ) : null;
   const account = props.data?.account.current ?? "";
-  useEffect(() => () => window.airo.settings(), [account, tenant]);
+  useEffect(() => () => window.nu.settings(), [account, tenant]);
   return (
     <footer>
       <button
@@ -138,7 +138,7 @@ export function ProfileMenu(
           aria-description="Opens in a separate window"
           onClick={(e) => {
             e.currentTarget.closest<HTMLElement>("[popover]")?.hidePopover();
-            window.airo.settings({ scope: { account, tenant } });
+            window.nu.settings({ scope: { account, tenant } });
           }}
         >
           <Settings size={16} /> Tenant settings…
@@ -152,7 +152,7 @@ export function ProfileMenu(
             }}
           >
             {indicator}
-            {updates.status === "available" ? "Update Airo…" : updates.title}
+            {updates.status === "available" ? "Update Nu…" : updates.title}
           </button>
         )}
         <div className="switch-account">

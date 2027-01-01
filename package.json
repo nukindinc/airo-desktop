@@ -1,6 +1,6 @@
 {
-  "name": "airo-desktop",
-  "productName": "Airo",
+  "name": "nu-desktop",
+  "productName": "Nu",
   "version": "0.1.0",
   "private": true,
   "main": "dist/main.js",
@@ -49,8 +49,8 @@
     "undici": "^8.14.1",
     "yaml": "^2.9.1"
   },
-  "description": "Airo desktop agent builder",
-  "author": "Airo",
+  "description": "Nu desktop agent builder",
+  "author": "Nukind",
   "overrides": {
     "app-builder-lib": {
       "tar": "^8.1.8"
