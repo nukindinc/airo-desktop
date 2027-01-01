@@ -25,6 +25,6 @@ jobs:
             grep -E '^v[0-9]+\.[0-9]+\.[0-9]+-dev\.[0-9]{14}$' | sort -Vr | sed -n 2p)
           test -n "$previous"
           echo "Starting from $previous"
-          gh release download "$previous" --pattern '*.AppImage' --output "$RUNNER_TEMP/Airo.AppImage"
-          chmod +x "$RUNNER_TEMP/Airo.AppImage"
+          gh release download "$previous" --pattern '*.AppImage' --output "$RUNNER_TEMP/Nu.AppImage"
+          chmod +x "$RUNNER_TEMP/Nu.AppImage"
       - run: xvfb-run -a node scripts/check-update.cjs

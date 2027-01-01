@@ -1,15 +1,15 @@
-const repo = process.env.AIRO_RELEASE_REPO;
-const manualMac = process.env.AIRO_MANUAL_MAC === "true";
+const repo = process.env.NU_RELEASE_REPO;
+const manualMac = process.env.NU_MANUAL_MAC === "true";
 if (
   manualMac &&
   (!repo || !require("./package.json").version.includes("-dev."))
 )
   throw Error("Manual macOS updates are only available for Dev releases");
 module.exports = {
-  appId: "com.airohq.desktop",
+  appId: "dev.nukind.desktop",
   directories: { output: "release" },
   files: ["dist/*.js", "dist/ui/**/*"],
-  artifactName: "Airo-${version}-${arch}.${ext}",
+  artifactName: "Nu-${version}-${arch}.${ext}",
   extraMetadata: { updateRepo: repo, manualMac },
   publish:
     repo && !manualMac
@@ -21,7 +21,7 @@ module.exports = {
         }
       : null,
   mac: {
-    icon: "brand/airo.icns",
+    icon: "brand/nu.icns",
     target: manualMac ? ["dmg"] : ["dmg", "zip"],
     ...(manualMac
       ? { identity: "-", hardenedRuntime: false, notarize: false }

@@ -10,9 +10,9 @@ export async function downloadDmg(
   digest: string,
   progress: (percent: number) => void,
 ) {
-  const downloads = session.fromPartition("airo-mac-updates");
-  const folder = await mkdtemp(join(app.getPath("downloads"), "Airo-"));
-  const file = join(folder, "Airo.dmg");
+  const downloads = session.fromPartition("nu-mac-updates");
+  const folder = await mkdtemp(join(app.getPath("downloads"), "Nu-"));
+  const file = join(folder, "Nu.dmg");
   try {
     await new Promise<void>((resolve, reject) => {
       const start = (_: Electron.Event, item: Electron.DownloadItem) => {

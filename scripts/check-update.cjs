@@ -16,7 +16,7 @@ const { setTimeout: delay } = require("node:timers/promises");
 
 async function smoke() {
   const temp = process.env.RUNNER_TEMP;
-  const image = join(temp, "Airo.AppImage");
+  const image = join(temp, "Nu.AppImage");
   const home = mkdtempSync(join(temp, "smoke-"));
   const marker = join(home, "started");
   // Older builds spawn the CLI directly. Native builds request the configured
@@ -66,7 +66,7 @@ async function smoke() {
   const profile = join(home, "profile");
   const portFile = join(profile, "DevToolsActivePort");
   const app = spawn(
-    join(home, "squashfs-root", "airo-desktop"),
+    join(home, "squashfs-root", "nu-desktop"),
     ["--remote-debugging-port=0", "--user-data-dir=" + profile],
     {
       stdio: "inherit",
@@ -102,7 +102,7 @@ async function smoke() {
     await channel.selectOption("dev");
     await click("Later");
     await click("Update available");
-    const state = () => page.evaluate(() => window.airo.update("state"));
+    const state = () => page.evaluate(() => window.nu.update("state"));
     const { current, version } = await state();
     console.log("Offered", current, "->", version);
     assert.ok(version);

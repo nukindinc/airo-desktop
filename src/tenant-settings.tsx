@@ -32,7 +32,7 @@ export function TenantSettings({ scope, connection }: SettingsTarget) {
     () => !dirty || confirm("Discard unsaved changes?"),
     [dirty],
   );
-  useEffect(() => window.airo.onOpenConnection(openConnection), []);
+  useEffect(() => window.nu.onOpenConnection(openConnection), []);
   useEffect(() => {
     if (!pending || busy) return;
     openConnection(undefined);
@@ -108,7 +108,7 @@ export function TenantSettings({ scope, connection }: SettingsTarget) {
             className="flex items-center justify-between border-t px-6 py-2"
           >
             {busy}
-            <Button variant="ghost" onClick={() => window.airo.stop()}>
+            <Button variant="ghost" onClick={() => window.nu.stop()}>
               Stop waiting
             </Button>
           </div>

@@ -26,7 +26,7 @@ export function useWatchedList<T extends WatchAction>(
   useEffect(() => {
     setData(undefined);
     setError("");
-    return window.airo.watch(action, (next) => receive(next), setError);
+    return window.nu.watch(action, (next) => receive(next), setError);
   }, [action.op, scope.account, scope.tenant, project]);
   return { data, watchError: error };
 }

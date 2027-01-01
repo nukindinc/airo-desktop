@@ -15,8 +15,8 @@ export function useUpdates({
   const [open, show] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
-    void window.airo.update("state").then(set);
-    return window.airo.onUpdate((value) =>
+    void window.nu.update("state").then(set);
+    return window.nu.onUpdate((value) =>
       value === "show" ? show(true) : set(value),
     );
   }, []);
@@ -99,7 +99,7 @@ export function useUpdates({
           {state.manualMac && (
             <p className="hint">
               {status === "opened"
-                ? "Save your work, quit Airo, then drag Airo into Applications and reopen it."
+                ? "Save your work, quit Nu, then drag Nu into Applications and reopen it."
                 : "This development build opens a disk image for manual installation. macOS may ask you to approve the app."}
             </p>
           )}
@@ -116,7 +116,7 @@ export function useUpdates({
               value={channel}
               disabled={busy}
               onChange={(e) =>
-                void window.airo.update(
+                void window.nu.update(
                   e.target.value === "dev" ? "dev" : "stable",
                 )
               }
@@ -131,7 +131,7 @@ export function useUpdates({
               checked={automatic}
               disabled={busy}
               onChange={() =>
-                void window.airo.update(automatic ? "disable" : "enable")
+                void window.nu.update(automatic ? "disable" : "enable")
               }
             />
             Check automatically
@@ -148,9 +148,9 @@ export function useUpdates({
               disabled={busy || blocked}
               onClick={() => {
                 if (status === "ready") {
-                  if (discard()) void window.airo.update("install");
+                  if (discard()) void window.nu.update("install");
                 } else
-                  void window.airo.update(
+                  void window.nu.update(
                     status === "available" ? "download" : "check",
                   );
               }}

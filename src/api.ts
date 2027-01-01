@@ -181,7 +181,7 @@ export interface API {
 }
 declare global {
   interface Window {
-    airo: API;
+    nu: API;
   }
 }
 

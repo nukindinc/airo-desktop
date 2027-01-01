@@ -426,7 +426,7 @@ export function AgentSettings({
                     variant="ghost"
                     aria-label="Stop waiting"
                     title="Stop waiting"
-                    onClick={() => window.airo.stop()}
+                    onClick={() => window.nu.stop()}
                   >
                     <X />
                   </Button>

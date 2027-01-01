@@ -11,7 +11,7 @@ function ProviderFields({ tenant, item }: { tenant: string; item?: Provider }) {
       {!item && (
         <Field
           label="Provider name"
-          help={`Airo adds the ${tenant}- prefix automatically.`}
+          help={`Nu adds the ${tenant}- prefix automatically.`}
         >
           <input
             autoFocus
@@ -123,27 +123,27 @@ export function Providers(props: SettingsPage) {
         const spec = { type: field("type"), baseURL: field("baseURL") };
         switch (change.kind) {
           case "create":
-            return window.airo.request({
+            return window.nu.request({
               op: "createProvider",
               scope,
               name: field("name"),
               ...spec,
             });
           case "edit":
-            return window.airo.request({
+            return window.nu.request({
               op: "updateProvider",
               scope,
               provider: change.item,
               ...spec,
             });
           case "delete":
-            return window.airo.request({
+            return window.nu.request({
               op: "deleteProvider",
               scope,
               provider: change.item,
             });
           case "key":
-            return window.airo.request({
+            return window.nu.request({
               op: "setupProvider",
               scope,
               provider: change.item,

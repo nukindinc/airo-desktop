@@ -1,8 +1,8 @@
-# Airo Desktop design
+# Nu Desktop design
 
 ## Architecture
 
-Prefer Kubernetes-native APIs, standard A2A and established protocols. Keep Airo-specific logic small and isolated. Before introducing a custom API, check whether a Kubernetes resource, status condition, watch or A2A operation already expresses it.
+Prefer Kubernetes-native APIs, standard A2A and established protocols. Keep Nu-specific logic small and isolated. Before introducing a custom API, check whether a Kubernetes resource, status condition, watch or A2A operation already expresses it.
 
 ### Boundaries
 
@@ -72,7 +72,7 @@ Make resource names navigable wherever one resource references another. Open the
 Choose the trailing icon by where the link opens.
 
 - Use a right chevron (`ChevronRight`) for navigation within the current window, such as an agent’s MCP reference.
-- Use the up-right arrow leaving a square (`ExternalLink`) for another Airo window or the browser. This includes focusing an existing window. For example, an MCP’s connection opens in Tenant settings, and **Install** opens in the browser. Describe the destination to screen readers and keep the icon decorative.
+- Use the up-right arrow leaving a square (`ExternalLink`) for another Nu window or the browser. This includes focusing an existing window. For example, an MCP’s connection opens in Tenant settings, and **Install** opens in the browser. Describe the destination to screen readers and keep the icon decorative.
 
 Back returns to the source with its tab, scroll position and draft intact. Breadcrumbs follow the destination’s hierarchy. Keep navigation separate from editing or detaching a reference. If the target is unavailable, explain why and keep a way back.
 

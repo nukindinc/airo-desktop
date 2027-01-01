@@ -36,7 +36,7 @@ jobs:
       - run: xvfb-run -a npm test
         timeout-minutes: 5
         env:
-          AIRO_TEST_VISIBLE: "1"
+          NU_TEST_VISIBLE: "1"
       - if: github.event_name != 'pull_request'
         id: plan
         env:
@@ -84,12 +84,12 @@ jobs:
         run: npx --no-install electron-builder --config electron-builder.cjs ${{ matrix.target }} --publish never
       - if: env.MANUAL_MAC == 'true'
         env:
-          AIRO_MANUAL_MAC: 'true'
-          AIRO_RELEASE_REPO: ${{ github.repository }}
+          NU_MANUAL_MAC: 'true'
+          NU_RELEASE_REPO: ${{ github.repository }}
         run: npx --no-install electron-builder --config electron-builder.cjs ${{ matrix.target }} --publish never
       - if: env.TEST_ONLY != 'true' && env.MANUAL_MAC != 'true'
         env:
-          AIRO_RELEASE_REPO: ${{ github.repository }}
+          NU_RELEASE_REPO: ${{ github.repository }}
           CSC_LINK: ${{ runner.os == 'macOS' && secrets.MAC_CSC_LINK || '' }}
           CSC_KEY_PASSWORD: ${{ runner.os == 'macOS' && secrets.MAC_CSC_KEY_PASSWORD || '' }}
           APPLE_ID: ${{ runner.os == 'macOS' && secrets.APPLE_ID || '' }}
@@ -151,7 +151,7 @@ jobs:
             manifests+=(latest.yml)
           fi
           for extension in "${extensions[@]}"; do
-            test -s assets/Airo-"$VERSION"-*."$extension"
+            test -s assets/Nu-"$VERSION"-*."$extension"
           done
           for manifest in "${manifests[@]}"; do
             tr -d '\r' < "assets/$manifest" | grep -Fx "version: $VERSION"
@@ -163,12 +163,12 @@ jobs:
               echo "::notice::Main has advanced. Keeping this build as Actions artifacts."
               exit 0
             fi
-            gh release create "v$VERSION" assets/* --target "$GITHUB_SHA" --title "Airo $VERSION" \
+            gh release create "v$VERSION" assets/* --target "$GITHUB_SHA" --title "Nu $VERSION" \
               --prerelease --latest=false --notes "Development build from $GITHUB_SHA"
             node scripts/release.cjs cleanup
           else
             args=()
             if [[ -n "$PREVIOUS" ]]; then args+=(--notes-start-tag "$PREVIOUS"); fi
-            gh release create "v$VERSION" assets/* --target "$GITHUB_SHA" --title "Airo $VERSION" \
+            gh release create "v$VERSION" assets/* --target "$GITHUB_SHA" --title "Nu $VERSION" \
               --draft --generate-notes "${args[@]}"
           fi

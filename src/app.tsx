@@ -50,7 +50,7 @@ import type {
 } from "./api";
 import "./style.css";
 
-const { request } = window.airo;
+const { request } = window.nu;
 const clean = (e: unknown) =>
   String(e).replace(
     /^Error: Error invoking remote method 'request': Error: /,
@@ -91,7 +91,7 @@ function App() {
             role="status"
             aria-label="Opening workspace"
           />
-          <Button variant="ghost" onClick={() => window.airo.stop()}>
+          <Button variant="ghost" onClick={() => window.nu.stop()}>
             Stop waiting
           </Button>
         </section>
@@ -175,7 +175,7 @@ function Accounts({ enter }: { enter: (w: Workspace) => void }) {
           <Button
             className="stop-opening"
             variant="ghost"
-            onClick={() => window.airo.stop()}
+            onClick={() => window.nu.stop()}
           >
             Stop waiting
           </Button>
@@ -396,8 +396,7 @@ function WorkspaceView({
     },
   );
   useEffect(() => {
-    if (scope.project && !busy && !form)
-      return window.airo.onImport(reviewAgent);
+    if (scope.project && !busy && !form) return window.nu.onImport(reviewAgent);
   }, [scope.project, busy, form]);
   function cancelTurn(sessionId: string, taskId: string) {
     void run("Stopping turn", async () => {
@@ -521,7 +520,7 @@ function WorkspaceView({
       } else if (current && !promptChanged) edit(current.prompt ?? "");
       setW((prev) => (prev ? { ...prev, agents } : prev));
     }
-    const unsubscribe = window.airo.watch({ op: "agents", scope }, apply);
+    const unsubscribe = window.nu.watch({ op: "agents", scope }, apply);
     window.addEventListener("focus", sync);
     return () => {
       stale = true;
@@ -542,7 +541,7 @@ function WorkspaceView({
 
   useEffect(() => {
     if (form !== "mcp" || !scope.project) return;
-    return window.airo.watch(
+    return window.nu.watch(
       { op: "listMcps", scope },
       (data) => {
         setCatalog(data);
@@ -615,7 +614,7 @@ function WorkspaceView({
       }
       show([...messages, { from: "you", text }]);
       compose("");
-      const unsubscribe = window.airo.onChat((event) => {
+      const unsubscribe = window.nu.onChat((event) => {
         setStream((prev) =>
           "delta" in event
             ? { ...prev, text: prev.text + event.delta, activity: "Writing…" }
@@ -843,7 +842,7 @@ function WorkspaceView({
           size="icon-xs"
           aria-label="Stop waiting"
           title="Stop waiting"
-          onClick={() => window.airo.stop()}
+          onClick={() => window.nu.stop()}
         >
           <X />
         </Button>
@@ -1224,7 +1223,7 @@ function WorkspaceView({
                       className="rounded-full"
                       aria-label="Stop response"
                       title="Stop response"
-                      onClick={() => window.airo.stop()}
+                      onClick={() => window.nu.stop()}
                     >
                       <Square fill="currentColor" />
                     </Button>
@@ -1431,7 +1430,7 @@ function WorkspaceView({
     </>
   );
 }
-void window.airo.settingsTarget().then((target) => {
+void window.nu.settingsTarget().then((target) => {
   if (target) document.title = "Tenant settings — " + target.scope.tenant;
   createRoot(document.getElementById("root")!).render(
     target ? <TenantSettings {...target} /> : <App />,

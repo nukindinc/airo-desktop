@@ -12,7 +12,7 @@ import type { SettingsTarget, UpdateState } from "./api";
 const page = join(__dirname, "ui/index.html");
 const updateRepo = app.isPackaged && require("../package.json").updateRepo;
 const backgroundTest =
-  !app.isPackaged && process.env.AIRO_TEST_BACKGROUND === "1";
+  !app.isPackaged && process.env.NU_TEST_BACKGROUND === "1";
 if (backgroundTest && process.platform === "darwin")
   app.setActivationPolicy("accessory");
 
@@ -41,7 +41,7 @@ function openWindow(initial?: SettingsTarget) {
           height: 820,
           minWidth: 990,
           minHeight: 620,
-          title: "Airo",
+          title: "Nu",
           ...(process.platform === "darwin"
             ? {
                 titleBarStyle: "hidden" as const,
@@ -192,7 +192,7 @@ function openWindow(initial?: SettingsTarget) {
 }
 app.whenReady().then(() => {
   if (app.dock && !updateRepo) {
-    if (!app.isPackaged) app.dock.setIcon(join(__dirname, "../brand/airo.png"));
+    if (!app.isPackaged) app.dock.setIcon(join(__dirname, "../brand/nu.png"));
     app.dock.setBadge("DEV");
   }
   openWindow();
