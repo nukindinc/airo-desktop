@@ -89,7 +89,7 @@ function parseAgent(a: Resource, triggers: Trigger[] | null): Agent {
   return {
     name: a.metadata.name,
     harness: a.spec.harnessRef?.name ?? "",
-    local: a.metadata.labels?.["airohq.dev/local"] === "true",
+    local: a.metadata.labels?.["nukind.io/local"] === "true",
     triggers,
     prompt: spec ? (spec.systemPrompt ?? "") : null,
     model: spec?.modelConfig?.name ?? "",
@@ -126,8 +126,8 @@ type Connection = {
   status?: { reply?: TriggerConnection["reply"] };
 };
 const tenantLabel = "capsule.clastix.io/tenant";
-const triggerVersion = "triggers.airohq.dev/v1alpha1";
-const platform = "/apis/airohq.dev/v1alpha1/";
+const triggerVersion = "triggers.nukind.io/v1alpha1";
+const platform = "/apis/nukind.io/v1alpha1/";
 const namespaces = "/api/v1/namespaces";
 const paths = (project: string) => {
   const ns = "/namespaces/" + name(project) + "/";
@@ -137,12 +137,12 @@ const paths = (project: string) => {
     models: base + "modelconfigs",
     harnesses: base + "harnesses",
     triggers: "/apis/" + triggerVersion + ns + "triggers",
-    mcps: "/apis/mcp.airohq.dev/v1alpha1" + ns + "mcps",
+    mcps: "/apis/mcp.nukind.io/v1alpha1" + ns + "mcps",
   };
 };
 function preferred(items: Runtime[], kind: string) {
   const defaults = items.filter(
-    (i) => i.metadata.annotations?.["airohq.dev/default-" + kind] === "true",
+    (i) => i.metadata.annotations?.["nukind.io/default-" + kind] === "true",
   );
   return items.length === 1
     ? items[0]
@@ -167,20 +167,20 @@ function choose(items: Runtime[], kind: string, requested?: string) {
 function chooseModel(models: Runtime[], requested?: string) {
   if (requested) return choose(models, "model", requested);
   const provider = (m: Runtime) =>
-    m.metadata.labels?.["models.airohq.dev/provider"];
+    m.metadata.labels?.["models.nukind.io/provider"];
   const labeled = models.filter(provider);
   if (!labeled.length) return choose(models, "model");
   if (new Set(labeled.map(provider)).size > 1)
     throw Error("Choose a model provider for this agent.");
   return (
     labeled.find(
-      (m) => m.metadata.annotations?.["models.airohq.dev/alias"] === "default",
+      (m) => m.metadata.annotations?.["models.nukind.io/alias"] === "default",
     ) ?? choose(labeled, "model")
   );
 }
 function accepts(h: Runtime, m: Runtime) {
-  const format = m.metadata.annotations?.["models.airohq.dev/api-format"];
-  const formats = h.metadata.annotations?.["models.airohq.dev/api-formats"]
+  const format = m.metadata.annotations?.["models.nukind.io/api-format"];
+  const formats = h.metadata.annotations?.["models.nukind.io/api-formats"]
     ?.split(",")
     .map((f) => f.trim())
     .filter(Boolean);
@@ -301,7 +301,7 @@ async function connections(k: Cluster, tenant: string) {
     k.json(
       platform +
         "connections?labelSelector=" +
-        encodeURIComponent("airohq.dev/tenant=" + name(tenant)),
+        encodeURIComponent("nukind.io/tenant=" + name(tenant)),
     ),
     k.json(platform + "connectors").catch(() => null),
   ]);
@@ -561,7 +561,7 @@ export async function execute(
         if (a.harness || a.model) {
           if (
             a.harness &&
-            current.metadata.labels?.["airohq.dev/local"] === "true"
+            current.metadata.labels?.["nukind.io/local"] === "true"
           )
             throw Error("Local agents must keep their relay harness.");
           const harness = a.harness || current.spec.harnessRef.name;
@@ -578,7 +578,7 @@ export async function execute(
         }
       } else if (a.op === "tool" && a.kind === "skill") {
         const skills = inline.skills ?? [];
-        const key = "airohq.dev/skill-versions";
+        const key = "nukind.io/skill-versions";
         const versions = JSON.parse(
           current.metadata.annotations?.[key] || "{}",
         );

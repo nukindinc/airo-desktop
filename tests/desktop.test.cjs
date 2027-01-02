@@ -201,7 +201,7 @@ test(
     await settings.getByLabel("API key").fill("fixture-key");
     await settingsClick("Save");
     await settings.locator("dl").getByText("2", { exact: true }).waitFor();
-    fixture.update("/apis/models.airohq.dev/v1alpha1/providers", (state) => {
+    fixture.update("/apis/models.nukind.io/v1alpha1/providers", (state) => {
       state.provider.status.modelCount = 3;
     });
     await settings.locator("dl").getByText("3", { exact: true }).waitFor();
@@ -214,7 +214,7 @@ test(
     await settingsClick("Save");
     await settings.getByText("https://example.com/v2").waitFor();
     await settingsClick("Edit");
-    fixture.update("/apis/models.airohq.dev/v1alpha1/providers", (state) => {
+    fixture.update("/apis/models.nukind.io/v1alpha1/providers", (state) => {
       state.provider.metadata.generation++;
       state.provider.spec.baseURL = "https://example.com/v3";
     });
@@ -249,7 +249,7 @@ test(
       .waitFor();
     await settings.keyboard.press("Escape");
     await settings.getByRole("menu").waitFor({ state: "hidden" });
-    fixture.update("/apis/airohq.dev/v1alpha1/connections", (state) => {
+    fixture.update("/apis/nukind.io/v1alpha1/connections", (state) => {
       state.connection.status = {
         account: { name: "Support" },
         conditions: [{ type: "Ready", status: "True" }],
@@ -276,7 +276,7 @@ test(
       .click();
     await settingsClick("acme-support");
     assert.equal(
-      fixture.watching("/apis/models.airohq.dev/v1alpha1/providers"),
+      fixture.watching("/apis/models.nukind.io/v1alpha1/providers"),
       false,
     );
     assert.equal(
@@ -289,14 +289,14 @@ test(
     await settingsClick("Delete");
     await settings.getByText("acme-slack", { exact: true }).waitFor();
     await settingsButton("acme-support").waitFor({ state: "detached" });
-    fixture.update("/apis/airohq.dev/v1alpha1/connections", (state) => {
+    fixture.update("/apis/nukind.io/v1alpha1/connections", (state) => {
       state.connection = {
         metadata: {
           name: "acme-events",
           uid: "acme-events",
           generation: 1,
           resourceVersion: "1",
-          labels: { "airohq.dev/tenant": "acme" },
+          labels: { "nukind.io/tenant": "acme" },
         },
         spec: {
           connectorRef: { name: "ci" },
@@ -423,7 +423,7 @@ test(
     await click("Create");
     await mcpPage.getByText("2 tools").waitFor();
     fixture.update(
-      "/apis/mcp.airohq.dev/v1alpha1/namespaces/acme-development/mcps",
+      "/apis/mcp.nukind.io/v1alpha1/namespaces/acme-development/mcps",
       (state) => {
         state.mcp.status = {
           conditions: [{ type: "Ready", status: "True" }],
@@ -1086,7 +1086,7 @@ test(
     const allPolicy = modal.getByRole("radio", { name: "Allow all" });
     await allPolicy.waitFor();
     if (process.env.NU_MCP_PREVIEW) {
-      const path = "/apis/mcp.airohq.dev/v1alpha1/namespaces/beta-example/mcps";
+      const path = "/apis/mcp.nukind.io/v1alpha1/namespaces/beta-example/mcps";
       fixture.update(path, (state) => {
         state.betaTools = [
           "add_issue_comment",
@@ -1161,7 +1161,7 @@ test(
     assert.ok(await selectedPolicy.isChecked());
     const changeTools = (tools) =>
       fixture.update(
-        "/apis/mcp.airohq.dev/v1alpha1/namespaces/beta-example/mcps",
+        "/apis/mcp.nukind.io/v1alpha1/namespaces/beta-example/mcps",
         (state) => {
           state.githubTools = tools;
         },

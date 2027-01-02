@@ -61,7 +61,7 @@ export async function manageMcps(
   };
   if (a.op === "createMcp") {
     await k.json(path, "POST", {
-      apiVersion: "mcp.airohq.dev/v1alpha1",
+      apiVersion: "mcp.nukind.io/v1alpha1",
       kind: "MCP",
       metadata: { name: name(a.name), namespace: project },
       spec,

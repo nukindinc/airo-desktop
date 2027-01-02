@@ -35,7 +35,7 @@ async function smoke() {
             cluster: "local",
             user: "test",
             namespace: "test",
-            extensions: [{ name: "airohq.dev/tenant", extension: "test" }],
+            extensions: [{ name: "nukind.io/tenant", extension: "test" }],
           },
         },
       ],

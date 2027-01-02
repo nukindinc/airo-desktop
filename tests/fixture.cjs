@@ -11,7 +11,7 @@ const models = [
   metadata: {
     name,
     annotations: {
-      "models.airohq.dev/api-format":
+      "models.nukind.io/api-format":
         provider === "Anthropic" ? "messages" : "responses",
     },
   },
@@ -182,7 +182,7 @@ exports.start = async function (file, kubeconfig, t) {
     try {
       assert.equal(req.headers.authorization, "Bearer fixture");
       const url = new URL(req.url, origin);
-      const providerPath = "/apis/models.airohq.dev/v1alpha1/providers";
+      const providerPath = "/apis/models.nukind.io/v1alpha1/providers";
       const state = load(),
         save = () => {
           fs.writeFileSync(file, JSON.stringify(state));
@@ -230,7 +230,7 @@ exports.start = async function (file, kubeconfig, t) {
         if (/\/(providers|connections)$/.test(url.pathname))
           assert.equal(
             url.searchParams.get("labelSelector"),
-            "airohq.dev/tenant=" + currentTenant(),
+            "nukind.io/tenant=" + currentTenant(),
           );
         const from = url.searchParams.get("resourceVersion");
         assert.ok(from && Number(from) <= Number(revision(url.pathname)));
@@ -240,7 +240,7 @@ exports.start = async function (file, kubeconfig, t) {
         res.flushHeaders();
         return;
       }
-      const labels = { "airohq.dev/tenant": "acme" };
+      const labels = { "nukind.io/tenant": "acme" };
       const conditions = [
         {
           type: "Ready",
@@ -266,7 +266,7 @@ exports.start = async function (file, kubeconfig, t) {
         }
         assert.equal(
           url.searchParams.get("labelSelector"),
-          "airohq.dev/tenant=acme",
+          "nukind.io/tenant=acme",
         );
         return list(
           [
@@ -274,7 +274,7 @@ exports.start = async function (file, kubeconfig, t) {
             {
               metadata: {
                 name: "beta-other",
-                labels: { "airohq.dev/tenant": "beta" },
+                labels: { "nukind.io/tenant": "beta" },
               },
             },
           ].filter(Boolean),
@@ -295,7 +295,7 @@ exports.start = async function (file, kubeconfig, t) {
       }
       if (
         url.pathname ===
-        "/apis/credentials.airohq.dev/v1alpha1/credentialrequests/demo-key"
+        "/apis/credentials.nukind.io/v1alpha1/credentialrequests/demo-key"
       )
         return send({
           metadata: {
@@ -309,7 +309,7 @@ exports.start = async function (file, kubeconfig, t) {
         });
       if (
         url.pathname ===
-        "/apis/submissions.airohq.dev/v1alpha1/credentialsubmissions"
+        "/apis/submissions.nukind.io/v1alpha1/credentialsubmissions"
       ) {
         assert.equal(req.method, "POST");
         assert.deepEqual(body.spec, {
@@ -340,7 +340,7 @@ exports.start = async function (file, kubeconfig, t) {
         return send({ data: { url: origin } });
       if (resource === "mcps") {
         const base =
-          "/apis/mcp.airohq.dev/v1alpha1/namespaces/acme-development/mcps";
+          "/apis/mcp.nukind.io/v1alpha1/namespaces/acme-development/mcps";
         if (req.method === "POST") {
           assert.equal(url.pathname, base);
           assert.equal(body.kind, "MCP");
@@ -404,8 +404,8 @@ exports.start = async function (file, kubeconfig, t) {
           metadata: {
             ...metadata(name),
             annotations: {
-              "airohq.dev/default-harness": String(name === "codex"),
-              "models.airohq.dev/api-formats":
+              "nukind.io/default-harness": String(name === "codex"),
+              "models.nukind.io/api-formats":
                 name === "claude" ? "messages" : "responses",
             },
           },
@@ -417,13 +417,13 @@ exports.start = async function (file, kubeconfig, t) {
       }
       if (resource === "connections") {
         if (
-          url.searchParams.get("labelSelector") === "airohq.dev/tenant=beta"
+          url.searchParams.get("labelSelector") === "nukind.io/tenant=beta"
         ) {
           return list([
             {
               metadata: {
                 ...metadata("beta-ci"),
-                labels: { "airohq.dev/tenant": "beta" },
+                labels: { "nukind.io/tenant": "beta" },
               },
               spec: { connectorRef: { name: "ci" } },
               status: {
@@ -697,7 +697,7 @@ exports.start = async function (file, kubeconfig, t) {
           user,
           namespace: state.project,
           cluster: "test",
-          extensions: [{ name: "airohq.dev/tenant", extension: tenant }],
+          extensions: [{ name: "nukind.io/tenant", extension: tenant }],
         },
       })),
     ),

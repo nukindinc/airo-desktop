@@ -1,9 +1,9 @@
 import { Cluster, name } from "./kube";
 import type { Provider, ProviderAction } from "./api";
 
-const version = "models.airohq.dev/v1alpha1";
+const version = "models.nukind.io/v1alpha1";
 const providers = "/apis/" + version + "/providers";
-const tenantLabel = "airohq.dev/tenant";
+const tenantLabel = "nukind.io/tenant";
 
 type Resource = {
   metadata: {
@@ -140,7 +140,7 @@ export async function manageProviders(k: Cluster, a: ProviderAction) {
   const request: Resource & {
     spec: { audience: string; fields?: { name: string }[] };
   } = await k.json(
-    "/apis/credentials.airohq.dev/v1alpha1/credentialrequests/" +
+    "/apis/credentials.nukind.io/v1alpha1/credentialrequests/" +
       name(status.request),
   );
   const { uid, resourceVersion, ownerReferences } = request.metadata;
@@ -161,7 +161,7 @@ export async function manageProviders(k: Cluster, a: ProviderAction) {
     throw Error(
       "Credential request does not match this provider or is still pending. Try again in a moment.",
     );
-  const apiVersion = "submissions.airohq.dev/v1alpha1";
+  const apiVersion = "submissions.nukind.io/v1alpha1";
   try {
     await k
       .request("/apis/" + apiVersion + "/credentialsubmissions", "POST", {

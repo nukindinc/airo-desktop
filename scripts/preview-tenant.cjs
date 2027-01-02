@@ -31,7 +31,7 @@ async function preview() {
           uid: "acme-" + connector,
           generation: 1,
           resourceVersion: "1",
-          labels: { "airohq.dev/tenant": tenant },
+          labels: { "nukind.io/tenant": tenant },
         },
         spec: {
           connectorRef: { name: connector },
@@ -50,7 +50,7 @@ async function preview() {
           uid: "acme-demo",
           generation: 1,
           resourceVersion: "1",
-          labels: { "airohq.dev/tenant": tenant },
+          labels: { "nukind.io/tenant": tenant },
         },
         spec: { type: "OpenAICompatible", baseURL: "https://example.com/v1" },
         status: {

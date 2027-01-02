@@ -29,7 +29,7 @@ test("switches only the requested kubeconfig fields, detects concurrent edits an
         user: "user",
         cluster: "test",
         namespace: n + "-project",
-        extensions: [{ name: "airohq.dev/tenant", extension: n }],
+        extensions: [{ name: "nukind.io/tenant", extension: n }],
       },
     })),
     users: [
