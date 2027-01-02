@@ -31,8 +31,8 @@ type Entry = {
     extensions?: Extension[];
   };
 };
-const tenantKey = "airohq.dev/tenant",
-  lastKey = "airohq.dev/last-context";
+const tenantKey = "nukind.io/tenant",
+  lastKey = "nukind.io/last-context";
 const tenant = (c?: Entry) =>
   c?.context.extensions?.find((x) => x.name === tenantKey)?.extension || "";
 const unique = (values: string[]) =>

@@ -7,10 +7,10 @@ import type {
   McpTool,
 } from "./api";
 
-const version = "airohq.dev/v1alpha1";
+const version = "nukind.io/v1alpha1";
 const base = "/apis/" + version + "/";
 const path = base + "connections";
-const label = "airohq.dev/tenant";
+const label = "nukind.io/tenant";
 
 export type Resource = {
   metadata: ResourceRef & {
